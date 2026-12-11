@@ -344,6 +344,7 @@
   <div class="notechips" id="noteChips"></div>
   <textarea name="note" style="min-height:70px" placeholder="F.eks. byttet impeller og pakning, olje 15W-40"></textarea>
   <button type="submit" class="btn go" style="margin-top:14px;padding:14px;font-size:1.05rem">✓ Utført</button>
+  <button type="button" class="btn sec" id="doneOtherBtn" style="margin-top:8px;width:100%">👥 Utført av andre – bare datoen</button>
   <div class="btns" style="margin-top:8px">
     <button type="button" class="btn sec" id="doneEditBtn">Rediger jobb</button>
     <button type="button" class="btn sec" data-close>Lukk</button>
@@ -736,7 +737,7 @@
   const sortEntries = arr => [...arr].sort((a,b) => b.date.localeCompare(a.date) || (b.time||'').localeCompare(a.time||'') || ((b.hours??0)-(a.hours??0)) || ((b.created||0)-(a.created||0)));
   const allEntries = () => [
     ...db.general.map(e => ({e, m:null})),
-    ...db.machines.flatMap(m => m.entries.map(e => ({e, m})))
+    ...db.machines.flatMap(m => m.entries.filter(e => !e.other).map(e => ({e, m})))
   ].sort((x,y) => sortEntries([x.e,y.e])[0] === x.e ? -1 : 1);
   const WD = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
   function dayName(s){ const d = new Date(s + 'T12:00:00'), w = WD[d.getDay()]; return w.charAt(0).toUpperCase() + w.slice(1); }
@@ -1108,7 +1109,7 @@
 
   // ---------- Til CCOM ----------
   function ccomItems(){
-    return db.machines.flatMap(m => m.entries.filter(e => e.jobId).map(e => ({ m, e, j: m.jobs.find(j => j.id === e.jobId) })))
+    return db.machines.flatMap(m => m.entries.filter(e => e.jobId && !e.other).map(e => ({ m, e, j: m.jobs.find(j => j.id === e.jobId) })))
       .filter(x => x.j && x.j.ccomNo != null)
       .sort((a,b) => (a.m.sfi || '').localeCompare(b.m.sfi || '', 'no', {numeric:true}) || a.j.ccomNo - b.j.ccomNo || a.e.date.localeCompare(b.e.date));
   }
@@ -1690,6 +1691,17 @@
     if (note){ j.notes = [note, ...(j.notes || []).filter(x => x !== note)].slice(0, 8); }
     save(); doneDlg.close(); render(); { const s2 = jobState(m, j); toast(`✓ ${j.name} ${date !== today() ? 'ført ' + fmtDate(date) : 'utført'} – neste ${s2.day ? fmtDate(s2.next) : 'ved ' + fmtH(s2.next) + ' t'}`); }
   });
+  // Utført av andre: bare datoen – flytter jobben, men havner ikke i dagboka, utskrift eller Til CCOM
+  $('doneOtherBtn').onclick = () => {
+    const {m, j} = doneCtx || {}; if (!m) return;
+    const date = doneForm.date.value || today();
+    const es = isDayJob(j) ? null : estHours(m, date);
+    m.entries.push({ id: uid(), created: Date.now(), jobId: j.id, date, time: '', other: true,
+      hours: null, hoursEst: es ? es.hours : undefined, type: j.kind || 'service', desc: '✓ ' + j.name + ' (utført av andre)', by: '' });
+    if (isDayJob(j)){ if (!j.lastDate || date >= j.lastDate) j.lastDate = date; }
+    else if (es && es.hours >= (j.lastHours || 0)) j.lastHours = es.hours;
+    save(); doneDlg.close(); render(); { const s2 = jobState(m, j); toast(`✓ ${j.name} utført av andre ${fmtDate(date)} – neste ${s2.day ? fmtDate(s2.next) : 'ved ' + fmtH(s2.next) + ' t'}`); }
+  };
   $('doneEditBtn').onclick = () => {
     const {m, j} = doneCtx || {}; if (!m) return;
     doneDlg.close();
@@ -2072,7 +2084,7 @@
   render();
 
   // Installerbar app: virker uten nett, oppdaterer seg selv når en ny versjon legges ut
-  const APP_VERSION = (window.CHANGELOG && CHANGELOG[0] && CHANGELOG[0].v) || '35';
+  const APP_VERSION = (window.CHANGELOG && CHANGELOG[0] && CHANGELOG[0].v) || '36';
   try {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
       const hadController = !!navigator.serviceWorker.controller; let reloaded = false;

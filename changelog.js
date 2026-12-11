@@ -1,5 +1,6 @@
 // Versjonslogg for Machinery (maskindagboka). Nyeste først. Øverste versjon er den appen viser.
 window.CHANGELOG = [
+  { v: "36", date: "2026-12-11", items: ["Utført av andre: knapp på vedlikeholdsjobber som bare tar datoen. Jobben flyttes frem, men havner ikke i dagboka, utskriften eller Til CCOM – bare i maskinens logg"] },
   { v: "35", date: "2026-12-11", items: ["Varsling på dagjobber: 3 d før ved intervall opptil 14 d, 7 d opptil en måned, 14 d opptil et halvt år, 30 d opptil 2 år, 60 d over det"] },
   { v: "34", date: "2026-12-11", items: ["Varsling på timejobber: 50 t før ved intervall opptil 250 t, 100 t før opptil 1000 t, 200 t før over det"] },
   { v: "33", date: "2026-11-21", items: [
