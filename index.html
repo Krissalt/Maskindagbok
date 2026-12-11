@@ -334,6 +334,12 @@
     <div><label>Utført dato</label><input name="date" type="date"></div>
     <div><label>Klokkeslett</label><input name="time" type="time"></div>
   </div>
+  <div id="doneWho" hidden>
+    <p class="hint" id="doneWhoTxt"></p>
+    <button type="button" class="btn go" id="doneMeBtn" style="margin-top:8px;padding:14px;font-size:1.05rem;width:100%">👤 Jeg gjorde den</button>
+    <button type="button" class="btn sec" id="doneOtherBtn2" style="margin-top:8px;padding:14px;font-size:1.05rem;width:100%">👥 Noen andre gjorde den</button>
+  </div>
+  <div id="doneMine">
   <p class="hint" id="doneBack" hidden></p>
   <div class="row">
     <div><label id="doneHoursLbl">Timeteller nå</label><input name="hours" type="number" inputmode="decimal" min="0" step="0.1"></div>
@@ -345,6 +351,7 @@
   <textarea name="note" style="min-height:70px" placeholder="F.eks. byttet impeller og pakning, olje 15W-40"></textarea>
   <button type="submit" class="btn go" style="margin-top:14px;padding:14px;font-size:1.05rem">✓ Utført</button>
   <button type="button" class="btn sec" id="doneOtherBtn" style="margin-top:8px;width:100%">👥 Utført av andre – bare datoen</button>
+  </div>
   <div class="btns" style="margin-top:8px">
     <button type="button" class="btn sec" id="doneEditBtn">Rediger jobb</button>
     <button type="button" class="btn sec" data-close>Lukk</button>
@@ -1621,7 +1628,7 @@
   let doneCtx = null;
   function openDoneDlg(m, j){
     if (!m || !j) return;
-    doneCtx = {m, j};
+    doneCtx = {m, j, me: false};
     const s = jobState(m, j);
     doneForm.reset();
     $('doneTitle').textContent = j.name;
@@ -1665,6 +1672,10 @@
     $('doneHoursLbl').textContent = back ? `Timeteller ${fmtDate(d)}` : 'Timeteller nå';
     const es = estHours(m, d);
     if (!doneForm.hours.dataset.touched) doneForm.hours.value = es && !isDayJob(doneCtx.j) ? es.hours : '';
+    // Dato utenfor turnusen min: spør bare om det var meg eller andre
+    const off = !!db.turnus && !turnusDay(d) && !doneCtx.me;
+    $('doneWho').hidden = !off; $('doneMine').hidden = off;
+    if (off) $('doneWhoTxt').textContent = `${fmtDate(d)} er utenfor turnusen din. Hvem gjorde jobben?`;
     $('doneBack').hidden = !back;
     if (back) $('doneBack').textContent = `Føres i dagboka ${fmtDate(d)}.${es && es.estimated && !isDayJob(doneCtx.j) ? ' Timetallet er anslått – rett det hvis du vet det.' : ''}`;
   }
@@ -1702,6 +1713,8 @@
     else if (es && es.hours >= (j.lastHours || 0)) j.lastHours = es.hours;
     save(); doneDlg.close(); render(); { const s2 = jobState(m, j); toast(`✓ ${j.name} utført av andre ${fmtDate(date)} – neste ${s2.day ? fmtDate(s2.next) : 'ved ' + fmtH(s2.next) + ' t'}`); }
   };
+  $('doneOtherBtn2').onclick = () => $('doneOtherBtn').click();
+  $('doneMeBtn').onclick = () => { if (doneCtx) doneCtx.me = true; updateDoneDate(); };
   $('doneEditBtn').onclick = () => {
     const {m, j} = doneCtx || {}; if (!m) return;
     doneDlg.close();
@@ -2088,7 +2101,7 @@
   render();
 
   // Installerbar app: virker uten nett, oppdaterer seg selv når en ny versjon legges ut
-  const APP_VERSION = (window.CHANGELOG && CHANGELOG[0] && CHANGELOG[0].v) || '37';
+  const APP_VERSION = (window.CHANGELOG && CHANGELOG[0] && CHANGELOG[0].v) || '38';
   try {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
       const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
