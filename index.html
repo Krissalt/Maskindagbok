@@ -1626,9 +1626,9 @@
     doneForm.reset();
     $('doneTitle').textContent = j.name;
     $('doneSub').innerHTML = `${esc(m.name)} · <span class="pill ${s.cls}">${s.text}</span> · ${jobEvery(j).toLowerCase()}, sist ${isDayJob(j) ? (j.lastDate ? fmtDate(j.lastDate) : 'aldri') : 'ved ' + fmtH(j.lastHours || 0) + ' t'}`;
-    doneForm.hours.closest('div').style.display = isDayJob(j) && currentHours(m) == null ? 'none' : '';
+    doneForm.hours.closest('div').style.display = isDayJob(j) ? 'none' : '';
     $('doneDesc').innerHTML = j.desc ? `<div class="jobdesc"><b>Dette skal gjøres:</b>\n${esc(j.desc)}</div>` : '';
-    const cur = currentHours(m); doneForm.hours.value = cur ?? '';
+    const cur = currentHours(m); doneForm.hours.value = isDayJob(j) ? '' : cur ?? '';
     doneForm.date.value = today(); doneForm.time.value = nowTime(); updateDoneDate();
     renderNoteChips();
     doneLines = jobPartLines(j).map(l => ({ ...l, qty: l.qty || 1, use: true })); renderDoneParts();
@@ -1664,9 +1664,9 @@
     const d = doneForm.date.value || today(), back = d < today();
     $('doneHoursLbl').textContent = back ? `Timeteller ${fmtDate(d)}` : 'Timeteller nå';
     const es = estHours(m, d);
-    if (!doneForm.hours.dataset.touched) doneForm.hours.value = es ? es.hours : '';
+    if (!doneForm.hours.dataset.touched) doneForm.hours.value = es && !isDayJob(doneCtx.j) ? es.hours : '';
     $('doneBack').hidden = !back;
-    if (back) $('doneBack').textContent = `Føres i dagboka ${fmtDate(d)}.${es && es.estimated ? ' Timetallet er anslått – rett det hvis du vet det.' : ''}`;
+    if (back) $('doneBack').textContent = `Føres i dagboka ${fmtDate(d)}.${es && es.estimated && !isDayJob(doneCtx.j) ? ' Timetallet er anslått – rett det hvis du vet det.' : ''}`;
   }
   doneForm.date.addEventListener('change', updateDoneDate);
   doneForm.hours.addEventListener('input', () => { doneForm.hours.dataset.touched = '1'; });
@@ -1724,9 +1724,13 @@
       db.machines.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('');
     entryForm.machine.value = sel || '';
   }
+  // Timeteller bare på maskiner som har en: avlest teller eller timestyrte jobber
+  const usesMeter = m => hasMeter(m) || m.jobs.some(j => !isDayJob(j));
   function updateHoursField(){
     const mm = machineById(entryForm.machine.value);
-    entryForm.hours.disabled = !mm;
+    const show = !!mm && usesMeter(mm);
+    entryForm.hours.disabled = !show; entryForm.hours.closest('div').style.display = show ? '' : 'none';
+    if (!show) entryForm.hours.value = '';
     const c = mm ? currentHours(mm) : null;
     entryForm.hours.placeholder = !mm ? '–' : c != null ? `Sist: ${fmtH(c)}` : 'Timer';
   }
@@ -2084,7 +2088,7 @@
   render();
 
   // Installerbar app: virker uten nett, oppdaterer seg selv når en ny versjon legges ut
-  const APP_VERSION = (window.CHANGELOG && CHANGELOG[0] && CHANGELOG[0].v) || '36';
+  const APP_VERSION = (window.CHANGELOG && CHANGELOG[0] && CHANGELOG[0].v) || '37';
   try {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
       const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
