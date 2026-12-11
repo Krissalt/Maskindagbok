@@ -1,5 +1,6 @@
 // Versjonslogg for Machinery (maskindagboka). Nyeste først. Øverste versjon er den appen viser.
 window.CHANGELOG = [
+  { v: "39", date: "2026-12-11", items: ["Meny › Eksporter utførte jobber til Fleo ISM: lager en Excel-fil i samme oppsett som «Vedlikeholdsjobb historikk» fra CCOM. Åpne Fleo ISM › Vedlikehold › Importer historikk og velg fila. ISM hopper over det som er importert før"] },
   { v: "38", date: "2026-12-11", items: ["Utfører du en jobb med en dato utenfor turnusen din, spør appen bare om det var deg eller noen andre. «Noen andre» fører bare datoen, utenom dagboka"] },
   { v: "37", date: "2026-12-11", items: ["Timeteller spørres bare om der den trengs: timestyrte jobber, og loggføringer på maskiner som har timeteller. Dagjobber og utstyr uten teller (kran, lensesystem osv.) viser ikke feltet"] },
   { v: "36", date: "2026-12-11", items: ["Utført av andre: knapp på vedlikeholdsjobber som bare tar datoen. Jobben flyttes frem, men havner ikke i dagboka, utskriften eller Til CCOM – bare i maskinens logg"] },
