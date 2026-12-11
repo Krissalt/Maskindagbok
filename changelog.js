@@ -1,5 +1,6 @@
 // Versjonslogg for Machinery (maskindagboka). Nyeste først. Øverste versjon er den appen viser.
 window.CHANGELOG = [
+  { v: "34", date: "2026-12-11", items: ["Varsling på timejobber: 50 t før ved intervall opptil 250 t, 100 t før opptil 1000 t, 200 t før over det"] },
   { v: "33", date: "2026-11-21", items: [
     "Versjonslogg: trykk på versjonsnummeret i Meny for å se hva som er endret",
     "Etter en oppdatering vises det kort hva som er nytt",

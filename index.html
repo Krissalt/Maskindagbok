@@ -700,8 +700,8 @@
     const cur = currentHours(m) ?? 0;
     next = (j.lastHours || 0) + j.interval;
     left = next - cur;
-    // Varsel: 10 % av intervallet for jobber på 500 t eller mer, 20 % for kortere intervall
-    warnAt = j.interval * (j.interval >= 500 ? 0.10 : 0.20);
+    // Varsel i timer: opptil 250 t intervall → 50 t, opptil 1000 t → 100 t, over det → 200 t (aldri mer enn halve intervallet)
+    warnAt = Math.min(j.interval <= 250 ? 50 : j.interval <= 1000 ? 100 : 200, j.interval / 2);
     cls = left < 0 ? 'bad' : left <= warnAt ? 'warn' : 'ok';
     const avg = num(m.avgPerDay);
     if (avg > 0 && left > 0){
@@ -2072,7 +2072,7 @@
   render();
 
   // Installerbar app: virker uten nett, oppdaterer seg selv når en ny versjon legges ut
-  const APP_VERSION = (window.CHANGELOG && CHANGELOG[0] && CHANGELOG[0].v) || '33';
+  const APP_VERSION = (window.CHANGELOG && CHANGELOG[0] && CHANGELOG[0].v) || '34';
   try {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
       const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
