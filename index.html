@@ -690,8 +690,8 @@
     if (isDayJob(j)){
       const iv = j.intervalDays, last = j.lastDate || today();
       next = addDays(last, iv); left = daysBetween(today(), next);
-      // Varsel: 20 % av intervallet (10 % fra ett år og oppover), maks 30 dager før
-      warnAt = Math.min(iv * (iv >= 365 ? 0.10 : 0.20), 30);
+      // Varsel i dager: opptil 14 d → 3 d, opptil 31 d → 7 d, opptil 180 d → 14 d, opptil 2 år → 30 d, lengre → 60 d
+      warnAt = iv <= 14 ? 3 : iv <= 31 ? 7 : iv <= 180 ? 14 : iv <= 730 ? 30 : 60;
       text = left < 0 ? `${-left} d over` : left === 0 ? 'i dag' : `om ${left} d`;
       used = Math.min(1, Math.max(0, daysBetween(last, today()) / iv));
       cls = left < 0 ? 'bad' : left <= warnAt ? 'warn' : 'ok';
@@ -2072,7 +2072,7 @@
   render();
 
   // Installerbar app: virker uten nett, oppdaterer seg selv når en ny versjon legges ut
-  const APP_VERSION = (window.CHANGELOG && CHANGELOG[0] && CHANGELOG[0].v) || '34';
+  const APP_VERSION = (window.CHANGELOG && CHANGELOG[0] && CHANGELOG[0].v) || '35';
   try {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
       const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
