@@ -536,7 +536,8 @@
   // Typeskilt, lest av bilder om bord. Fylles bare inn der maskinen ikke har typeskilt fra før.
   const PLATES = {
     '601.01': 'Produsent: Scania (Sverige)\nType: DI13 074M\nMotornummer: 7237010\nProdusert: 06-2020\nEffekt: 376 kW ved 1500 o/min\nEffekt: 426 kW ved 1800 o/min\nTypegodkjenning: e1*97/68VC*2012/46*0045*01',
-    '601.02': 'Produsent: Scania (Sverige)\nType: DI13 074M\nMotornummer: 7237376\nProdusert: 06-2020\nEffekt: 376 kW ved 1500 o/min\nEffekt: 426 kW ved 1800 o/min\nTypegodkjenning: e1*97/68VC*2012/46*0045*01'
+    '601.02': 'Produsent: Scania (Sverige)\nType: DI13 074M\nMotornummer: 7237376\nProdusert: 06-2020\nEffekt: 376 kW ved 1500 o/min\nEffekt: 426 kW ved 1800 o/min\nTypegodkjenning: e1*97/68VC*2012/46*0045*01',
+    '601.03': 'Produsent: Scania (Sverige)\nType: DI13 074M\nMotornummer: 7237653\nProdusert: 06-2020\nEffekt: 376 kW ved 1500 o/min\nEffekt: 426 kW ved 1800 o/min\nTypegodkjenning: e1*97/68VC*2012/46*0045*01'
   };
   const OLD_PLATES = ['Produsent: Scania (Sverige)\nType: DI13 074M\nMotornummer: 7237010\nProdusert: 06-2020\nEffekt: 376 kW ved 1500 o/min\nEffekt: 478 kW ved 1800 o/min\nTypegodkjenning: e1*97/68VC*2012/46X…'];
   function applyPlates(d){ let n = 0; for (const m of d.machines) if ((!m.plate || OLD_PLATES.includes(m.plate)) && !m.plateSet && m.sfi && PLATES[m.sfi] && m.plate !== PLATES[m.sfi]){ m.plate = PLATES[m.sfi]; n++; } return n; }
@@ -2166,7 +2167,7 @@
   render();
 
   // Installerbar app: virker uten nett, oppdaterer seg selv når en ny versjon legges ut
-  const APP_VERSION = (window.CHANGELOG && CHANGELOG[0] && CHANGELOG[0].v) || '41';
+  const APP_VERSION = (window.CHANGELOG && CHANGELOG[0] && CHANGELOG[0].v) || '42';
   try {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
       const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
