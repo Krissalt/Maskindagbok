@@ -1,4 +1,4 @@
-const VERSION = "39";
+const VERSION = "40";
 const CACHE = "maskindagbok-v" + VERSION;
 const FILES = ["./", "./index.html", "./changelog.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./icon.svg"];
 self.addEventListener("install", e => {
