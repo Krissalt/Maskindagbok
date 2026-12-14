@@ -1,5 +1,6 @@
 // Versjonslogg for Machinery (maskindagboka). Nyeste først. Øverste versjon er den appen viser.
 window.CHANGELOG = [
+  { v: "41", date: "2026-12-14", items: ["Typeskilt for Scania generator 2. Rettet effekten ved 1800 o/min og typegodkjenningen på generator 1"] },
   { v: "40", date: "2026-12-14", items: ["Typeskilt på maskinene: vises under «Om maskinen» og kan endres i «Rediger maskin». Scania generator 1 er lagt inn fra bilde av skiltet"] },
   { v: "39", date: "2026-12-11", items: ["Meny › Eksporter utførte jobber til Fleo ISM: lager en Excel-fil i samme oppsett som «Vedlikeholdsjobb historikk» fra CCOM. Åpne Fleo ISM › Vedlikehold › Importer historikk og velg fila. ISM hopper over det som er importert før"] },
   { v: "38", date: "2026-12-11", items: ["Utfører du en jobb med en dato utenfor turnusen din, spør appen bare om det var deg eller noen andre. «Noen andre» fører bare datoen, utenom dagboka"] },
