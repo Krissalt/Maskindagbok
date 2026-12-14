@@ -1,5 +1,6 @@
 // Versjonslogg for Machinery (maskindagboka). Nyeste først. Øverste versjon er den appen viser.
 window.CHANGELOG = [
+  { v: "44", date: "2026-12-14", items: ["John Deere: slagvolum, ytelseskode, kundenummer og opsjonskoder fra skiltet på motoren"] },
   { v: "43", date: "2026-12-14", items: ["Typeskilt for John Deere havneaggregat"] },
   { v: "42", date: "2026-12-14", items: ["Typeskilt for Scania generator 3"] },
   { v: "41", date: "2026-12-14", items: ["Typeskilt for Scania generator 2. Rettet effekten ved 1800 o/min og typegodkjenningen på generator 1"] },
