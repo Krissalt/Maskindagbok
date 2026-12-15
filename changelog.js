@@ -1,5 +1,6 @@
 // Versjonslogg for Machinery (maskindagboka). Nyeste først. Øverste versjon er den appen viser.
 window.CHANGELOG = [
+  { v: "45", date: "2026-12-15", items: ["Azipod BB og STB: melding under «Om maskinen» om godkjent oljeprøve i vakuumsystemet 21.04.2026"] },
   { v: "44", date: "2026-12-14", items: ["John Deere: slagvolum, ytelseskode, kundenummer og opsjonskoder fra skiltet på motoren"] },
   { v: "43", date: "2026-12-14", items: ["Typeskilt for John Deere havneaggregat"] },
   { v: "42", date: "2026-12-14", items: ["Typeskilt for Scania generator 3"] },
