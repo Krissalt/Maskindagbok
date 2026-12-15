@@ -544,7 +544,8 @@
   // Korte meldinger som legges til under «Om maskinen» (én gang per melding, det som står fra før beholdes)
   const MACHINE_NOTES = [
     { id: 'apod-olje-2026-04-21b', sfi: ['634.01','634.02'], replaces: 'Oljeprøve vakuumsystem 21.04.2026: godkjent.',
-      text: 'Oljeprøver 21.04.2026: vakuumsystemet godkjent. Alt annet godkjent, unntatt feil olje på hydraulikken: skal være 46, vi bruker 68.' }
+      text: 'Oljeprøver 21.04.2026: vakuumsystemet godkjent. Alt annet godkjent, unntatt feil olje på hydraulikken: skal være 46, vi bruker 68.' },
+    { id: 'motor-olje-2026-04-21', sfi: ['601.01','601.02','601.03','65.001'], text: 'Oljeprøve motor 21.04.2026: godkjent.' }
   ];
   function applyNotes(d){ let n = 0; for (const m of d.machines) for (const x of MACHINE_NOTES){
       if (!m.sfi || !x.sfi.includes(m.sfi)) continue; m.notesAdded = m.notesAdded || [];
@@ -2180,7 +2181,7 @@
   render();
 
   // Installerbar app: virker uten nett, oppdaterer seg selv når en ny versjon legges ut
-  const APP_VERSION = (window.CHANGELOG && CHANGELOG[0] && CHANGELOG[0].v) || '46';
+  const APP_VERSION = (window.CHANGELOG && CHANGELOG[0] && CHANGELOG[0].v) || '47';
   try {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
       const hadController = !!navigator.serviceWorker.controller; let reloaded = false;

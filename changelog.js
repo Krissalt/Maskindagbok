@@ -1,5 +1,6 @@
 // Versjonslogg for Machinery (maskindagboka). Nyeste først. Øverste versjon er den appen viser.
 window.CHANGELOG = [
+  { v: "47", date: "2026-12-15", items: ["Motorene: melding om godkjent oljeprøve 21.04.2026"] },
   { v: "46", date: "2026-12-15", items: ["Azipod: oljeprøvene 21.04.2026 – alt godkjent unntatt feil olje på hydraulikken (skal være 46, brukes 68)"] },
   { v: "45", date: "2026-12-15", items: ["Azipod BB og STB: melding under «Om maskinen» om godkjent oljeprøve i vakuumsystemet 21.04.2026"] },
   { v: "44", date: "2026-12-14", items: ["John Deere: slagvolum, ytelseskode, kundenummer og opsjonskoder fra skiltet på motoren"] },
