@@ -550,6 +550,9 @@
     { id: 'hpu-olje-2026-04-21', sfi: ['74'], text: 'Oljeprøve HPU 21.04.2026: feil olje. Skal være 46, vi bruker 68. Ellers godkjent.' },
     { id: 'motor-olje-2026-04-21', sfi: ['601.01','601.02','601.03','65.001'], text: 'Oljeprøve motor 21.04.2026: godkjent.' }
   ];
+  // Nye navn på maskiner fra CCOM-importen. Endres bare hvis navnet fortsatt er det gamle.
+  const MACHINE_RENAMES = [{ sfi: '74', from: 'Hydrolikksystem', to: 'HPU (hydraulikkpumper og -system)' }];
+  function applyRenames(d){ let n = 0; for (const m of d.machines) for (const r of MACHINE_RENAMES) if (m.sfi === r.sfi && m.name === r.from){ m.name = r.to; n++; } return n; }
   function applyNotes(d){ let n = 0; for (const m of d.machines) for (const x of MACHINE_NOTES){
       if (!m.sfi || !x.sfi.includes(m.sfi)) continue; m.notesAdded = m.notesAdded || [];
       if (m.notesAdded.includes(x.id)) continue;
@@ -603,10 +606,10 @@
       const raw = localStorage.getItem(KEY);
       if (raw){ const d = JSON.parse(raw); if (d && Array.isArray(d.machines)){ d.machines.forEach(fix); d.general = Array.isArray(d.general) ? d.general : [];
         if ((d.seedVersion || 1) < SEED_VERSION){ mergeSeed(d); d.seedVersion = SEED_VERSION; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
-        if (applyPlates(d) + applyNotes(d)) try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){}
+        if (applyPlates(d) + applyNotes(d) + applyRenames(d)) try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){}
         return d; } }
     } catch(e){}
-    { const d = { machines: clone(SEED).map(fix), general: [], seedVersion: SEED_VERSION }; applyPlates(d); applyNotes(d); return d; }
+    { const d = { machines: clone(SEED).map(fix), general: [], seedVersion: SEED_VERSION }; applyPlates(d); applyNotes(d); applyRenames(d); return d; }
   }
   function save(){
     try { localStorage.setItem(KEY, JSON.stringify(db)); }
@@ -2184,7 +2187,7 @@
   render();
 
   // Installerbar app: virker uten nett, oppdaterer seg selv når en ny versjon legges ut
-  const APP_VERSION = (window.CHANGELOG && CHANGELOG[0] && CHANGELOG[0].v) || '48';
+  const APP_VERSION = (window.CHANGELOG && CHANGELOG[0] && CHANGELOG[0].v) || '49';
   try {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
       const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
