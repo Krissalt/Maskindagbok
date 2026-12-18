@@ -1,16 +1,17 @@
 {
   "name": "Machinery",
   "short_name": "Machinery",
+  "description": "Maskindagbok for mobil – virker uten nett, alt lagres på telefonen.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#111318",
-  "theme_color": "#0f1116",
-  "lang": "no",
+  "theme_color": "#111318",
+  "lang": "nb",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="nb">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1116">
+<meta name="theme-color" content="#111318">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-title" content="Machinery">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -11,170 +11,172 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Machinery</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <style>
-  /* Machinery – felles mørk stil med Replay, Playbook, Pit Stop og Loadout. Lilla aksent. */
+  /* Machinery – Playbook-stilen (samme fargenavn og grunnfarger som Playbook og Notemappe).
+     Lilla aksent: bytt --aksent/--aksent-svak for å gi appen en annen farge. */
   :root{ color-scheme:dark;
-    --bg:#111318; --card:#171a21; --ink:#e8eaf0; --muted:#8b93a5; --line:#2a2f3a;
-    --soft:#20242d; --soft2:#262b36; --head:#0f1116;
-    --brand:#a582ff; --on-brand:#111318; --accent:#a582ff;
-    --ok:#4cc38a; --warn:#f0a04b; --bad:#eb5a5f;
-    --ok-soft:rgba(76,195,138,.14); --warn-soft:rgba(240,160,75,.14); --bad-soft:rgba(235,90,95,.14);
-    --brand-soft:rgba(165,130,255,.16);
+    --bg:#111318; --flate:#1a1d24; --flate2:#22262f; --flate3:#282c36; --kant:#2d323d;
+    --tekst:#e9eaee; --dempet:#9aa1ad; --radius:14px;
+    --aksent:#a582ff; --paa-aksent:#111318;
+    --ok:#4cc38a; --varsel:#f0a04b; --feil:#eb5a5f;
+    --ok-svak:rgba(76,195,138,.14); --varsel-svak:rgba(240,160,75,.14); --feil-svak:rgba(235,90,95,.14);
+    --aksent-svak:rgba(165,130,255,.16);
   }
-  *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--ink);
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+  html,body{margin:0;background:var(--bg);color:var(--tekst);
     font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-size:16px}
-  header{position:sticky;top:0;z-index:5;background:var(--head);color:var(--ink);border-bottom:1px solid var(--line);
+  header{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--tekst);border-bottom:1px solid var(--kant);
     padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;display:flex;align-items:center;gap:10px}
-  header .logo{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);flex:none}
+  header .logo{width:30px;height:30px;border-radius:8px;border:1px solid var(--kant);flex:none}
   header h1{font-size:1.15rem;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  header button{background:none;border:0;color:var(--ink);font-size:1.4rem;padding:4px 8px;cursor:pointer}
+  header button{background:none;border:0;color:var(--tekst);font-size:1.4rem;padding:4px 8px;cursor:pointer}
   main{padding:12px 12px 150px;max-width:640px;margin:0 auto}
-  h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 4px 8px;display:flex;justify-content:space-between;align-items:center}
-  h3 button{background:none;border:0;color:var(--brand);font:inherit;font-weight:700;text-transform:none;letter-spacing:0;font-size:.9rem;cursor:pointer;padding:0}
-  .card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px;
-    box-shadow:none;border:1px solid var(--line)}
+  h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dempet);margin:18px 4px 8px;display:flex;justify-content:space-between;align-items:center}
+  h3 button{background:none;border:0;color:var(--aksent);font:inherit;font-weight:700;text-transform:none;letter-spacing:0;font-size:.9rem;cursor:pointer;padding:0}
+  .card{background:var(--flate);border-radius:14px;padding:14px;margin-bottom:10px;
+    box-shadow:none;border:1px solid var(--kant)}
   .machine{display:flex;align-items:center;gap:12px;cursor:pointer}
-  .machine .ico{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:1.4rem;flex:none}
+  .machine .ico{width:44px;height:44px;border-radius:12px;background:var(--flate2);display:grid;place-items:center;font-size:1.4rem;flex:none}
   .machine .info{flex:1;min-width:0}
   .machine .name{font-weight:600}
-  .sub{color:var(--muted);font-size:.85rem}
+  .sub{color:var(--dempet);font-size:.85rem}
   .machine .pill{white-space:normal;line-height:1.3;padding:3px 8px}
   main{overflow-x:clip}
   .pill{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;font-weight:600;white-space:nowrap}
-  .pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)}
+  .pill.ok{background:var(--ok-svak);color:var(--ok)} .pill.warn{background:var(--varsel-svak);color:var(--varsel)} .pill.bad{background:var(--feil-svak);color:var(--feil)}
   .stats{display:flex;gap:8px;margin-bottom:10px}
-  .stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .stat{flex:1;background:var(--flate);border:1px solid var(--kant);border-radius:12px;padding:10px;text-align:center}
   .stat b{display:block;font-size:1.25rem}
-  .stat span{font-size:.75rem;color:var(--muted)}
-  .stat.btnlike{cursor:pointer;border-color:var(--brand)}
-  .stat.btnlike span{color:var(--brand);font-weight:600}
+  .stat span{font-size:.75rem;color:var(--dempet)}
+  .stat.btnlike{cursor:pointer;border-color:var(--aksent)}
+  .stat.btnlike span{color:var(--aksent);font-weight:600}
   .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
-  .chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:.85rem;white-space:nowrap;cursor:pointer;color:var(--ink)}
-  .chip.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+  .chip{border:1px solid var(--kant);background:var(--flate);border-radius:99px;padding:6px 12px;font-size:.85rem;white-space:nowrap;cursor:pointer;color:var(--tekst)}
+  .chip.on{background:var(--aksent);color:var(--paa-aksent);border-color:var(--aksent)}
   .entry,.job{cursor:pointer}
   .entry .top,.job .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
   .entry .type,.job .jn{font-weight:600}
   .entry .desc{margin-top:6px;white-space:pre-wrap;word-break:break-word}
-  .entry .meta,.job .meta{margin-top:6px;color:var(--muted);font-size:.8rem;display:flex;gap:12px;flex-wrap:wrap}
-  .job{border-left:5px solid var(--ok)} .job.warn{border-left-color:var(--warn)} .job.bad{border-left-color:var(--bad)}
-  .bar{height:6px;background:var(--soft);border-radius:99px;margin-top:8px;overflow:hidden}
-  .bar i{display:block;height:100%;background:var(--ok)} .job.warn .bar i{background:var(--warn)} .job.bad .bar i{background:var(--bad)}
-  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--head);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-  .tabs button{flex:1;background:none;border:0;font:inherit;font-size:.8rem;color:var(--muted);padding:8px 0 10px;cursor:pointer}
+  .entry .meta,.job .meta{margin-top:6px;color:var(--dempet);font-size:.8rem;display:flex;gap:12px;flex-wrap:wrap}
+  .job{border-left:5px solid var(--ok)} .job.warn{border-left-color:var(--varsel)} .job.bad{border-left-color:var(--feil)}
+  .bar{height:6px;background:var(--flate2);border-radius:99px;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--ok)} .job.warn .bar i{background:var(--varsel)} .job.bad .bar i{background:var(--feil)}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--kant);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+  .tabs button{flex:1;background:none;border:0;font:inherit;font-size:.8rem;color:var(--dempet);padding:8px 0 10px;cursor:pointer}
   .tabs button b{display:block;font-size:1.3rem;font-weight:400}
-  .tabs button.on{color:var(--brand);font-weight:700}
-  .alert{border-radius:14px;padding:12px 14px;margin-bottom:10px;border:1px solid rgba(240,160,75,.4);background:var(--warn-soft)}
-  .alert.bad{border-color:rgba(235,90,95,.45);background:var(--bad-soft)}
+  .tabs button.on{color:var(--aksent);font-weight:700}
+  .alert{border-radius:14px;padding:12px 14px;margin-bottom:10px;border:1px solid rgba(240,160,75,.4);background:var(--varsel-svak)}
+  .alert.bad{border-color:rgba(235,90,95,.45);background:var(--feil-svak)}
   .alert .ah{font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
-  .alert .ah button{background:none;border:0;color:var(--muted);font-size:1.1rem;cursor:pointer;padding:0 2px}
-  .alert .al{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);cursor:pointer;font-size:.9rem}
+  .alert .ah button{background:none;border:0;color:var(--dempet);font-size:1.1rem;cursor:pointer;padding:0 2px}
+  .alert .al{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--kant);cursor:pointer;font-size:.9rem}
   .alert .al span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .tabs button{position:relative}
-  .hbadge{position:absolute;top:0;right:0;background:var(--bad);color:#fff;border-radius:99px;font-size:.65rem;font-weight:700;min-width:17px;height:17px;line-height:17px;padding:0 4px;text-align:center}
-  .hbadge.warn{background:var(--warn)}
-  .duerow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+  .hbadge{position:absolute;top:0;right:0;background:var(--feil);color:#fff;border-radius:99px;font-size:.65rem;font-weight:700;min-width:17px;height:17px;line-height:17px;padding:0 4px;text-align:center}
+  .hbadge.warn{background:var(--varsel)}
+  .duerow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--kant);cursor:pointer}
   .duerow .dn{min-width:0}
   .duerow .dn b{display:block;font-weight:600}
-  .badge{position:absolute;top:4px;left:calc(50% + 8px);background:var(--bad);color:#fff;border-radius:99px;font-size:.7rem;font-weight:700;min-width:18px;height:18px;line-height:18px;padding:0 5px}
-  .badge.warn{background:var(--warn)}
+  .badge{position:absolute;top:4px;left:calc(50% + 8px);background:var(--feil);color:#fff;border-radius:99px;font-size:.7rem;font-weight:700;min-width:18px;height:18px;line-height:18px;padding:0 5px}
+  .badge.warn{background:var(--varsel)}
   .quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-  .quick button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  .quick button{background:var(--flate);border:1px solid var(--kant);border-radius:14px;padding:14px 10px;font:inherit;font-weight:600;color:var(--tekst);cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
   .quick button b{font-size:1.5rem;font-weight:400;line-height:1}
-  .quick button:active{background:var(--soft)}
-  .quick .newday{background:var(--brand);color:var(--on-brand);border-color:var(--brand);justify-content:center}
+  .quick button:active{background:var(--flate2)}
+  .quick .newday{background:var(--aksent);color:var(--paa-aksent);border-color:var(--aksent);justify-content:center}
   .quick .newday small{font-weight:400;opacity:.8}
   .quick .newday{justify-content:flex-start;text-align:left}
   .notechips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-  .nchip{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:12px;font:inherit;font-size:.88rem;color:var(--ink);text-align:left;cursor:pointer;max-width:100%}
+  .nchip{display:inline-flex;align-items:center;border:1px solid var(--kant);background:var(--flate2);border-radius:12px;font:inherit;font-size:.88rem;color:var(--tekst);text-align:left;cursor:pointer;max-width:100%}
   .nchip span{padding:8px 4px 8px 12px;white-space:pre-wrap;word-break:break-word}
-  .nchip i{font-style:normal;color:var(--muted);padding:8px 10px 8px 6px;font-size:.8rem}
-  .nchip.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+  .nchip i{font-style:normal;color:var(--dempet);padding:8px 10px 8px 6px;font-size:.8rem}
+  .nchip.on{background:var(--aksent);border-color:var(--aksent);color:var(--paa-aksent)}
   .nchip.on i{color:rgba(17,19,24,.7)}
-  .cal{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:10px}
+  .cal{margin-top:14px;border:1px solid var(--kant);border-radius:14px;padding:10px}
   .calnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
   .calnav b{text-transform:capitalize}
-  .calnav button{background:var(--soft);border:0;border-radius:8px;width:36px;height:32px;font-size:1.1rem;cursor:pointer;color:var(--ink)}
+  .calnav button{background:var(--flate2);border:0;border-radius:8px;width:36px;height:32px;font-size:1.1rem;cursor:pointer;color:var(--tekst)}
   .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
-  .calgrid .wd{font-size:.7rem;color:var(--muted);padding:2px 0}
+  .calgrid .wd{font-size:.7rem;color:var(--dempet);padding:2px 0}
   .calgrid .c{border-radius:8px;padding:5px 0 3px;font-size:.85rem;line-height:1.1;min-height:38px}
   .calgrid .c small{display:block;font-size:.62rem;opacity:.85}
-  .calgrid .on{background:var(--brand-soft);color:var(--brand);font-weight:600}
-  .calgrid .start{background:var(--brand);color:var(--on-brand)}
-  .calgrid .off{color:var(--muted)}
-  .calgrid .today{outline:2px solid var(--accent);outline-offset:-2px}
-  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.75rem;color:var(--muted);margin-top:8px}
+  .calgrid .on{background:var(--aksent-svak);color:var(--aksent);font-weight:600}
+  .calgrid .start{background:var(--aksent);color:var(--paa-aksent)}
+  .calgrid .off{color:var(--dempet)}
+  .calgrid .today{outline:2px solid var(--aksent);outline-offset:-2px}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.75rem;color:var(--dempet);margin-top:8px}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
   .tours{margin:8px 0 0;padding:0;list-style:none;font-size:.88rem}
-  .tours li{padding:6px 2px;border-top:1px solid var(--line);display:flex;justify-content:space-between}
+  .tours li{padding:6px 2px;border-top:1px solid var(--kant);display:flex;justify-content:space-between}
   .jrow{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px}
   .jrow .jbody{flex:1;min-width:0;cursor:pointer}
   .jrow .jbody b{display:block;font-weight:600}
   .jrow .jbody .sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .qdone{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--ok);background:var(--card);color:var(--ok);font-size:1.3rem;font-weight:700;cursor:pointer}
-  .qdone:active{background:var(--ok);color:var(--on-brand)}
-  .grp{font-size:.8rem;font-weight:700;color:var(--muted);margin:16px 4px 6px;text-transform:uppercase;letter-spacing:.05em}
-  .ccombar{display:flex;align-items:center;gap:10px;background:var(--brand-soft);border:1px solid rgba(165,130,255,.4);border-radius:12px;padding:10px 12px;margin-bottom:10px;cursor:pointer;font-weight:600}
+  .qdone{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--ok);background:var(--flate);color:var(--ok);font-size:1.3rem;font-weight:700;cursor:pointer}
+  .qdone:active{background:var(--ok);color:var(--paa-aksent)}
+  .grp{font-size:.8rem;font-weight:700;color:var(--dempet);margin:16px 4px 6px;text-transform:uppercase;letter-spacing:.05em}
+  .ccombar{display:flex;align-items:center;gap:10px;background:var(--aksent-svak);border:1px solid rgba(165,130,255,.4);border-radius:12px;padding:10px 12px;margin-bottom:10px;cursor:pointer;font-weight:600}
   .ccombar span{flex:1}
-  .cgrp{font-size:.8rem;font-weight:700;color:var(--muted);margin:14px 2px 4px}
-  .crow{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid var(--line)}
+  .cgrp{font-size:.8rem;font-weight:700;color:var(--dempet);margin:14px 2px 4px}
+  .crow{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid var(--kant)}
   .crow input{width:26px;height:26px;flex:none;margin-top:2px;accent-color:var(--ok)}
   .crow .cb{flex:1;min-width:0}
   .crow .cb b{display:block}
-  .crow .cno{font-variant-numeric:tabular-nums;color:var(--brand);font-weight:700}
+  .crow .cno{font-variant-numeric:tabular-nums;color:var(--aksent);font-weight:700}
   .crow.done .cb{opacity:.45;text-decoration:line-through}
   .thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-  .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:var(--soft);cursor:pointer;border:1px solid var(--line)}
+  .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:var(--flate2);cursor:pointer;border:1px solid var(--kant)}
   .pedit{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
   .pedit .pw{position:relative}
-  .pedit img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
-  .pedit .px{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--bad);color:#fff;font-size:.8rem;cursor:pointer}
-  .padd{width:72px;height:72px;border-radius:10px;border:2px dashed var(--line);background:var(--card);font-size:1.5rem;cursor:pointer;color:var(--muted)}
+  .pedit img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--kant)}
+  .pedit .px{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--feil);color:#fff;font-size:.8rem;cursor:pointer}
+  .padd{width:72px;height:72px;border-radius:10px;border:2px dashed var(--kant);background:var(--flate);font-size:1.5rem;cursor:pointer;color:var(--dempet)}
   #viewer{background:#000;width:100vw;max-width:100vw;height:100vh;max-height:100vh;border-radius:0;padding:0}
   #viewer img{width:100%;height:100%;object-fit:contain;display:block}
   #viewer button{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:12px;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:1.3rem;cursor:pointer}
   .quick .photo{}
-  .pwarn{background:var(--brand-soft);border:1px solid rgba(165,130,255,.4);border-radius:12px;padding:10px 12px;font-size:.85rem;margin-bottom:10px}
+  .pwarn{background:var(--aksent-svak);border:1px solid rgba(165,130,255,.4);border-radius:12px;padding:10px 12px;font-size:.85rem;margin-bottom:10px}
   .part{display:flex;gap:10px;align-items:center;cursor:pointer}
   .part .pb{flex:1;min-width:0}
-  .part .pno{font-variant-numeric:tabular-nums;font-weight:700;color:var(--brand);font-size:1.05rem;white-space:nowrap}
+  .part .pno{font-variant-numeric:tabular-nums;font-weight:700;color:var(--aksent);font-size:1.05rem;white-space:nowrap}
   .conf{display:inline-block;font-size:.7rem;font-weight:700;border-radius:99px;padding:1px 7px;margin-left:4px;vertical-align:1px}
-  .conf.c6{background:var(--soft);color:var(--brand)}
-  .conf.c5{background:var(--warn-soft);color:var(--warn)}
-  .conf.c4{background:var(--warn-soft);color:var(--warn)}
-  .conf.c3{background:var(--ok-soft);color:var(--ok)} .conf.c2{background:var(--soft);color:var(--brand)} .conf.c1{background:var(--warn-soft);color:var(--warn)} .conf.c0{background:var(--soft);color:var(--muted)}
+  .conf.c6{background:var(--flate2);color:var(--aksent)}
+  .conf.c5{background:var(--varsel-svak);color:var(--varsel)}
+  .conf.c4{background:var(--varsel-svak);color:var(--varsel)}
+  .conf.c3{background:var(--ok-svak);color:var(--ok)} .conf.c2{background:var(--flate2);color:var(--aksent)} .conf.c1{background:var(--varsel-svak);color:var(--varsel)} .conf.c0{background:var(--flate2);color:var(--dempet)}
   .pnote{font-size:.8rem;color:var(--ok);margin-top:2px}
-  .bigno{font-size:1.8rem;font-weight:800;letter-spacing:.04em;color:var(--brand);font-variant-numeric:tabular-nums}
+  .bigno{font-size:1.8rem;font-weight:800;letter-spacing:.04em;color:var(--aksent);font-variant-numeric:tabular-nums}
   .plist{margin-top:4px}
-  .pl{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+  .pl{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--kant);font-size:.92rem}
   .pl .pn{flex:1;min-width:0}
-  .pl .pn small{display:block;color:var(--muted)}
+  .pl .pn small{display:block;color:var(--dempet)}
   .pl input[type=number]{width:58px;padding:6px 8px;text-align:center}
   .pl input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok)}
   .pl .pp{white-space:nowrap;font-variant-numeric:tabular-nums;min-width:70px;text-align:right}
-  .pl .px2{border:0;background:none;color:var(--bad);font-size:1rem;cursor:pointer;padding:4px}
+  .pl .px2{border:0;background:none;color:var(--feil);font-size:1rem;cursor:pointer;padding:4px}
   .ptotal{display:flex;justify-content:space-between;font-weight:700;padding:8px 0 0}
-  .addpart{background:none;border:1px dashed var(--line);border-radius:10px;padding:9px;width:100%;margin-top:8px;font:inherit;color:var(--brand);font-weight:600;cursor:pointer}
-  .pick{display:flex;justify-content:space-between;gap:8px;padding:11px 2px;border-bottom:1px solid var(--line);cursor:pointer}
-  .pick .pno{font-weight:700;color:var(--brand);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .trip-h{font-size:.85rem;font-weight:800;color:var(--accent,#14213d);margin:22px 4px 0;padding-top:10px;border-top:2px solid var(--line,#ddd)}
-  details.trip{margin:14px 0 0;border:1px solid var(--line,#ddd);border-radius:12px;padding:0 10px;background:var(--card,#fff)}
+  .addpart{background:none;border:1px dashed var(--kant);border-radius:10px;padding:9px;width:100%;margin-top:8px;font:inherit;color:var(--aksent);font-weight:600;cursor:pointer}
+  .pick{display:flex;justify-content:space-between;gap:8px;padding:11px 2px;border-bottom:1px solid var(--kant);cursor:pointer}
+  .pick .pno{font-weight:700;color:var(--aksent);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .trip-h{font-size:.85rem;font-weight:800;color:var(--aksent,#14213d);margin:22px 4px 0;padding-top:10px;border-top:2px solid var(--kant,#ddd)}
+  details.trip{margin:14px 0 0;border:1px solid var(--kant,#ddd);border-radius:12px;padding:0 10px;background:var(--flate,#fff)}
   details.trip>summary{cursor:pointer;padding:12px 2px;font-weight:700;font-size:.9rem;list-style:revert}
   details.trip[open]{padding-bottom:10px}
-  .day{font-size:.8rem;font-weight:700;color:var(--muted);margin:16px 4px 6px}
+  .day{font-size:.8rem;font-weight:700;color:var(--dempet);margin:16px 4px 6px}
   .jentry{display:flex;gap:12px;cursor:pointer}
-  .jentry .time{font-weight:700;font-variant-numeric:tabular-nums;min-width:44px;color:var(--brand)}
+  .jentry .time{font-weight:700;font-variant-numeric:tabular-nums;min-width:44px;color:var(--aksent)}
   .jentry .body{flex:1;min-width:0}
-  .tag{display:inline-block;font-size:.75rem;background:var(--soft);border-radius:6px;padding:1px 6px;margin-right:6px;color:var(--ink)}
+  .tag{display:inline-block;font-size:.75rem;background:var(--flate2);border-radius:6px;padding:1px 6px;margin-right:6px;color:var(--tekst)}
   .fab{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom) + 76px);width:60px;height:60px;border-radius:50%;
-    background:var(--brand);color:var(--on-brand);border:0;font-size:2rem;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer;z-index:6}
-  .empty{text-align:center;color:var(--muted);padding:40px 16px}
+    background:var(--aksent);color:var(--paa-aksent);border:0;font-size:2rem;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer;z-index:6}
+  .empty{text-align:center;color:var(--dempet);padding:40px 16px}
   .empty .big{font-size:2.6rem}
-  input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+  input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--kant);border-radius:10px;background:var(--flate);color:var(--tekst)}
   textarea{min-height:90px;resize:vertical}
-  label{display:block;font-size:.85rem;color:var(--muted);margin:12px 0 4px}
+  label{display:block;font-size:.85rem;color:var(--dempet);margin:12px 0 4px}
   .row{display:flex;gap:10px}.row>div{flex:1}
   .search{margin-bottom:10px}
   dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:90vh}
@@ -183,28 +185,31 @@
   .dlg h2{margin:0 0 4px;font-size:1.15rem}
   .btns{display:flex;gap:8px;margin-top:18px}
   .btn{flex:1;padding:12px;border-radius:10px;border:0;font:inherit;font-weight:600;cursor:pointer}
-  .btn.pri{background:var(--brand);color:var(--on-brand)}
-  .btn.go{background:var(--ok);color:var(--on-brand);width:100%;margin-top:4px}
-  .btn.sec{background:var(--soft);color:var(--ink)}
-  .btn.del{background:var(--bad-soft);color:var(--bad);flex:0 0 auto;padding:12px 14px}
-  .menu-list button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 4px;font:inherit;color:var(--ink);cursor:pointer}
-  .hint{font-size:.8rem;color:var(--muted);margin-top:4px}
-  .verbtn{float:right;margin:0;border:none;background:none;color:var(--muted);font:inherit;font-size:.8rem;
+  .btn.pri{background:var(--aksent);color:var(--paa-aksent)}
+  .btn.go{background:var(--ok);color:var(--paa-aksent);width:100%;margin-top:4px}
+  .btn.sec{background:var(--flate2);color:var(--tekst)}
+  .btn.del{background:var(--feil-svak);color:var(--feil);flex:0 0 auto;padding:12px 14px}
+  .fj{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+  .fjk{display:flex;gap:8px;flex-wrap:wrap}
+  .fjk .btn{flex:1;min-height:44px}
+  .menu-list button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--kant);padding:14px 4px;font:inherit;color:var(--tekst);cursor:pointer}
+  .hint{font-size:.8rem;color:var(--dempet);margin-top:4px}
+  .verbtn{float:right;margin:0;border:none;background:none;color:var(--dempet);font:inherit;font-size:.8rem;
     text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 2px}
   #changelogList{max-height:62vh;overflow-y:auto;margin-top:8px;padding:0 2px;outline:none}
   .cl-ver{margin-bottom:14px}
-  .cl-ver h3{margin:0 0 6px;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+  .cl-ver h3{margin:0 0 6px;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dempet);
     display:flex;gap:8px;align-items:baseline}
-  .cl-ver.current h3{color:var(--accent)}
+  .cl-ver.current h3{color:var(--aksent)}
   .cl-ver h3 span{text-transform:none;letter-spacing:0;font-weight:400;font-size:.8rem}
-  .cl-ver ul{margin:0;padding:10px 14px 10px 28px;background:var(--card);border-radius:12px}
+  .cl-ver ul{margin:0;padding:10px 14px 10px 28px;background:var(--flate);border-radius:12px}
   .cl-ver li{font-size:.9rem;line-height:1.4;padding:2px 0}
-  .jobdesc{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.92rem}
-  .toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--soft2);color:var(--ink);border:1px solid var(--line);padding:10px 16px;border-radius:10px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+  .jobdesc{white-space:pre-wrap;background:var(--flate2);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.92rem}
+  .toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--flate3);color:var(--tekst);border:1px solid var(--kant);padding:10px 16px;border-radius:10px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
   .toast.show{opacity:1}
   .toast.act{pointer-events:auto;cursor:pointer;display:flex;gap:14px;align-items:center}
-  .toast.act u{color:var(--brand);text-decoration:none;font-weight:700;white-space:nowrap}
-  .missing{color:var(--warn);font-style:italic}
+  .toast.act u{color:var(--aksent);text-decoration:none;font-weight:700;white-space:nowrap}
+  .missing{color:var(--varsel);font-style:italic}
   #printArea{display:none}
   @media print{
     @page{size:A4;margin:14mm 12mm}
@@ -242,13 +247,13 @@
     #printArea .danm li{padding:1pt 0;border-top:.4pt dotted #aaa}
     #printArea .danm li span{display:inline-block;width:34pt;font-weight:700}
   }
-.plate{width:100%;border-collapse:collapse;font-size:.92rem}.plate td{padding:4px 2px;vertical-align:top;border-bottom:1px solid var(--line)}.plate tr:last-child td{border-bottom:0}.plate td:first-child{color:var(--muted);padding-right:10px;white-space:nowrap}
+.plate{width:100%;border-collapse:collapse;font-size:.92rem}.plate td{padding:4px 2px;vertical-align:top;border-bottom:1px solid var(--kant)}.plate tr:last-child td{border-bottom:0}.plate td:first-child{color:var(--dempet);padding-right:10px;white-space:nowrap}
 </style>
 </head>
 <body>
 <header>
   <button id="backBtn" aria-label="Tilbake" hidden>←</button>
-  <img src="icon.svg" alt="" class="logo">
+  <img src="icons/icon.svg" alt="" class="logo">
   <h1 id="title">Machinery</h1>
   <button id="editMachineBtn" aria-label="Rediger maskin" hidden>✎</button>
   <button id="bellBtn" aria-label="Jobber som forfaller" style="position:relative">🔔<span id="bellBadge" class="hbadge" hidden></span></button>
@@ -263,7 +268,7 @@
   <button id="tabMachines"><b>⚙️</b>Maskiner</button>
   <button id="tabParts"><b>🔩</b>Deler</button>
 </nav>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- Maskin -->
 <dialog id="machineDlg"><form class="dlg" id="machineForm">
@@ -283,7 +288,7 @@
   <label>Notater</label><textarea name="notes" placeholder="Oljetype, filternummer …"></textarea>
   <p class="hint">Snitt per døgn brukes til å anslå datoen en jobb forfaller.</p>
   <div class="btns">
-    <button type="button" class="btn del" id="machineDelBtn" hidden>Slett</button>
+    <button type="button" class="btn del" id="machineDelBtn" hidden>Fjern</button>
     <button type="button" class="btn sec" data-close>Avbryt</button>
     <button type="submit" class="btn pri">Lagre</button>
   </div>
@@ -321,7 +326,7 @@
   <label>Deler til jobben</label>
   <div class="plist" id="jobParts"></div>
   <div class="btns">
-    <button type="button" class="btn del" id="jobDelBtn" hidden>Slett</button>
+    <button type="button" class="btn del" id="jobDelBtn" hidden>Fjern</button>
     <button type="button" class="btn sec" data-close>Avbryt</button>
     <button type="submit" class="btn pri">Lagre</button>
   </div>
@@ -387,7 +392,7 @@
     <div><label>Kostnad (kr)</label><input name="cost" type="number" inputmode="decimal" min="0" step="any" placeholder="Valgfritt"></div>
   </div>
   <div class="btns">
-    <button type="button" class="btn del" id="entryDelBtn" hidden>Slett</button>
+    <button type="button" class="btn del" id="entryDelBtn" hidden>Fjern</button>
     <button type="button" class="btn sec" data-close>Avbryt</button>
     <button type="submit" class="btn pri">Lagre</button>
   </div>
@@ -456,7 +461,7 @@
   <label>Notat – plassering ombord, antall, leverandør</label>
   <textarea name="note" style="min-height:70px" placeholder="F.eks. 2 stk i hylle 3, maskinverksted"></textarea>
   <div class="btns">
-    <button type="button" class="btn del" id="partDelBtn" hidden>Slett</button>
+    <button type="button" class="btn del" id="partDelBtn" hidden>Fjern</button>
     <button type="button" class="btn sec" data-close>Lukk</button>
     <button type="submit" class="btn pri">Lagre</button>
   </div>
@@ -491,9 +496,18 @@
     <button id="ismBtn">📥 Eksporter utførte jobber til Fleo ISM</button>
     <button id="turnusBtn">🗓️ Turnus</button>
     <button id="seedBtn">⚙️ Hent maskinavdelingens jobber fra CCOM</button>
+    <button id="fjernetBtn">🗑️ Fjernet – hent tilbake</button>
   </div>
   <button type="button" class="verbtn" id="ver" aria-label="Vis versjonslogg"></button>
   <p class="hint">Alt lagres kun på denne telefonen, i nettleseren. Ta sikkerhetskopi av og til, så mister du ingenting hvis nettleserdata slettes.</p>
+  <div class="btns"><button class="btn sec" data-close>Lukk</button></div>
+</div></dialog>
+
+<!-- Fjernet -->
+<dialog id="fjernetDlg"><div class="dlg">
+  <h2>🗑️ Fjernet</h2>
+  <p class="hint">Det du har fjernet, nyeste øverst. Hent tilbake, eller slett for godt.</p>
+  <div id="fjernetList"></div>
   <div class="btns"><button class="btn sec" data-close>Lukk</button></div>
 </div></dialog>
 
@@ -512,9 +526,9 @@
   <label>Format</label>
   <select name="format"><option value="daily">Daglig føring – bare det som føres i boka</option><option value="book">Som maskindagboka – én side per dag</option><option value="list">Liste – hele perioden samlet</option></select>
   <div id="printOpts">
-  <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" name="jobs" checked style="width:auto"> Ta med jobbstatus og timetellere</label>
-  <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" name="rounds" checked style="width:auto"> Ta med maskinrunder</label>
-  <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" name="hourtable" checked style="width:auto"> Timetabell per dag (motorer og Azipoder)</label>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--tekst)"><input type="checkbox" name="jobs" checked style="width:auto"> Ta med jobbstatus og timetellere</label>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--tekst)"><input type="checkbox" name="rounds" checked style="width:auto"> Ta med maskinrunder</label>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--tekst)"><input type="checkbox" name="hourtable" checked style="width:auto"> Timetabell per dag (motorer og Azipoder)</label>
   </div>
   <p class="hint">På telefonen: velg «Lagre som PDF» som skriver i utskriftsvinduet.</p>
   <div class="btns">
@@ -528,7 +542,7 @@
 <input type="file" id="photoAdd" accept="image/*" multiple hidden>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
-<script src="changelog.js"></script>
+<script src="versjoner.js"></script>
 <script>
 (() => {
   const KEY = 'maskindagbok.v1';
@@ -601,18 +615,71 @@
     return { nm, nj };
   }
   function fix(m){ m.entries = Array.isArray(m.entries) ? m.entries : []; m.jobs = Array.isArray(m.jobs) ? m.jobs : []; m.id = m.id || uid(); return m; }
+  // Gjør i stand data som er lest inn: legger til nye maskiner/jobber fra CCOM,
+  // typeskilt, merknader og nye navn. Svarer true hvis noe ble endret.
+  function prepare(d){
+    d.machines.forEach(fix); d.general = Array.isArray(d.general) ? d.general : [];
+    d.fjernet = Array.isArray(d.fjernet) ? d.fjernet : [];
+    let changed = false;
+    if ((d.seedVersion || 1) < SEED_VERSION){ mergeSeed(d); d.seedVersion = SEED_VERSION; changed = true; }
+    if (applyPlates(d) + applyNotes(d) + applyRenames(d)) changed = true;
+    return changed;
+  }
+  function seedDb(){ const d = { machines: clone(SEED).map(fix), general: [], fjernet: [], seedVersion: SEED_VERSION }; applyPlates(d); applyNotes(d); applyRenames(d); return d; }
+  // Første visning: det som ligger i localStorage fra før (eldre versjoner), ellers
+  // utgangspunktet fra CCOM. startLagring() bytter til IndexedDB like etterpå.
   function load(){
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw){ const d = JSON.parse(raw); if (d && Array.isArray(d.machines)){ d.machines.forEach(fix); d.general = Array.isArray(d.general) ? d.general : [];
-        if ((d.seedVersion || 1) < SEED_VERSION){ mergeSeed(d); d.seedVersion = SEED_VERSION; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} }
-        if (applyPlates(d) + applyNotes(d) + applyRenames(d)) try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){}
-        return d; } }
+      if (raw){ const d = JSON.parse(raw); if (d && Array.isArray(d.machines)){ prepare(d); return d; } }
     } catch(e){}
-    { const d = { machines: clone(SEED).map(fix), general: [], seedVersion: SEED_VERSION }; applyPlates(d); applyNotes(d); applyRenames(d); return d; }
+    return seedDb();
+  }
+
+  // Dagboka lagres i IndexedDB («maskindagbok», lager «data»), som har plass til
+  // mye mer enn localStorage (ca. 5 MB). Eldre versjoner lagret i localStorage:
+  // første gang flyttes dataene over, og kopien i localStorage fjernes først når
+  // de er lest tilbake fra IndexedDB. Virker ikke IndexedDB, brukes localStorage.
+  let dataDbP = null, brukIdb = false;
+  function dataDb(){
+    if (!dataDbP) dataDbP = new Promise((res, rej) => {
+      const r = indexedDB.open('maskindagbok', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('data');
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+    return dataDbP;
+  }
+  async function dataOp(mode, fn){
+    const d = await dataDb();
+    return new Promise((res, rej) => {
+      const tx = d.transaction('data', mode); const rq = fn(tx.objectStore('data'));
+      tx.oncomplete = () => res(rq && rq.result); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error);
+    });
+  }
+  const dataLes = () => dataOp('readonly', st => st.get('db'));
+  const dataSkriv = json => dataOp('readwrite', st => st.put(json, 'db'));
+  async function startLagring(){
+    try {
+      const raw = await dataLes();
+      if (raw){
+        const d = JSON.parse(raw);
+        if (d && Array.isArray(d.machines)){ const changed = prepare(d); db = d; brukIdb = true; if (changed) save(); }
+      } else {
+        const json = JSON.stringify(db);
+        await dataSkriv(json);
+        if (await dataLes() === json){ brukIdb = true; try { localStorage.removeItem(KEY); } catch(e){} }
+      }
+    } catch(e){ brukIdb = false; }
   }
   function save(){
-    try { localStorage.setItem(KEY, JSON.stringify(db)); }
+    const json = JSON.stringify(db);
+    if (brukIdb){
+      dataSkriv(json).catch(() => {
+        try { localStorage.setItem(KEY, json); } catch(e){ toast('Kunne ikke lagre på denne enheten'); }
+      });
+      return;
+    }
+    try { localStorage.setItem(KEY, json); }
     catch(e){ toast('Kunne ikke lagre på denne enheten'); }
   }
   function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
@@ -934,8 +1001,10 @@
     return idbP;
   }
   async function pOp(mode, fn){ const d = await idb(); return new Promise((res, rej) => { const tx = d.transaction('p', mode); const st = tx.objectStore('p'); const rq = fn(st); tx.oncomplete = () => res(rq && rq.result); tx.onerror = () => rej(tx.error); }); }
-  const photoPut = (id, blob) => pOp('readwrite', st => st.put(blob, id));
-  const photoGet = id => pOp('readonly', st => st.get(id));
+  // Bildene lagres som { buf: ArrayBuffer, type }: Safari på iPhone kan miste
+  // Blob-er i IndexedDB. Gamle bilder lagret som Blob leses som før.
+  const photoPut = async (id, blob) => { const buf = await blob.arrayBuffer(); return pOp('readwrite', st => st.put({ buf, type: blob.type || 'image/jpeg' }, id)); };
+  const photoGet = id => pOp('readonly', st => st.get(id)).then(v => (v && v.buf instanceof ArrayBuffer) ? new Blob([v.buf], { type: v.type || 'image/jpeg' }) : v);
   const photoDel = id => pOp('readwrite', st => st.delete(id));
   const urlCache = new Map();
   async function photoUrl(id){
@@ -1092,8 +1161,9 @@
     save(); partDlg.close(); render(); toast('Lagret');
   });
   $('partDelBtn').onclick = async () => {
-    if (!editingPart || editingPart.builtin || !await ask(`Slette «${editingPart.name}»?`, 'Slett')) return;
-    db.parts = db.parts.filter(x => x.id !== editingPart.id); save(); partDlg.close(); render(); toast('Slettet');
+    if (!editingPart || editingPart.builtin || !await ask(`Fjerne «${editingPart.name}»? Den kan hentes tilbake under Meny › Fjernet.`, 'Fjern')) return;
+    const p = editingPart; db.parts = db.parts.filter(x => x.id !== p.id);
+    const f = fjern('part', p, null); save(); partDlg.close(); render(); toastAngre('Fjernet', f);
   };
 
   // Deler på en ført innføring (også i ettertid). Lagres som øyeblikksbilde med pris.
@@ -1169,7 +1239,7 @@
       h += `<label class="crow ${e.ccom ? 'done' : ''}"><input type="checkbox" data-ce="${m.id}|${e.id}" ${e.ccom ? 'checked' : ''}>
         <div class="cb"><b><span class="cno">#${j.ccomNo}</span> ${esc(j.name)}</b>
           <span class="sub">${fmtDate(e.date)}${e.time ? ' kl. ' + esc(e.time) : ''}${e.hours != null ? ` · ${fmtH(e.hours)} t` : e.hoursEst != null ? ` · ~${fmtH(e.hoursEst)} t` : ''}${e.by ? ' · ' + esc(e.by) : ''}${e.ccom ? ' · ført ' + fmtDate(e.ccom) : ''}</span>
-          ${note ? `<div class="sub" style="white-space:pre-wrap;color:var(--ink);margin-top:2px">${esc(note)}</div>` : ''}
+          ${note ? `<div class="sub" style="white-space:pre-wrap;color:var(--tekst);margin-top:2px">${esc(note)}</div>` : ''}
           ${e.parts && e.parts.length ? `<div class="sub" style="margin-top:2px">🔩 ${e.parts.map(p => `${esc(p.name)} ${esc(fmtNo(p.no))}${p.qty > 1 ? ' ×' + p.qty : ''}`).join(' · ')}${e.cost ? ' · ' + fmtKr(e.cost) : ''}</div>` : ''}</div></label>`;
     }
     $('ccomList').innerHTML = h;
@@ -1503,9 +1573,10 @@
   });
   $('machineDelBtn').onclick = async () => {
     const m = editingMachine; if (!m) return;
-    if (!await ask(`Slette «${m.name}» med ${m.jobs.length} jobber og ${m.entries.length} loggføringer?`, 'Slett')) return;
-    db.machines = db.machines.filter(x => x !== m); save(); machineDlg.close();
-    goHome(); toast('Maskin slettet');
+    if (!await ask(`Fjerne «${m.name}» med ${m.jobs.length} jobber og ${m.entries.length} loggføringer? Den kan hentes tilbake under Meny › Fjernet.`, 'Fjern')) return;
+    db.machines = db.machines.filter(x => x !== m);
+    const f = fjern('machine', m, null); save(); machineDlg.close();
+    goHome(); toastAngre('Maskin fjernet', f);
   };
   editMachineBtn.onclick = () => openMachineDlg(curMachine());
 
@@ -1591,8 +1662,9 @@
   });
   $('jobDelBtn').onclick = async () => {
     const m = curMachine(); if (!m || !editingJob) return;
-    if (!await ask(`Slette jobben «${editingJob.name}»? Loggføringene beholdes.`, 'Slett')) return;
-    m.jobs = m.jobs.filter(x => x !== editingJob); save(); jobDlg.close(); render(); toast('Jobb slettet');
+    if (!await ask(`Fjerne jobben «${editingJob.name}»? Loggføringene beholdes, og jobben kan hentes tilbake under Meny › Fjernet.`, 'Fjern')) return;
+    const j = editingJob; m.jobs = m.jobs.filter(x => x !== j);
+    const f = fjern('job', j, m.id); save(); jobDlg.close(); render(); toastAngre('Jobb fjernet', f);
   };
 
   // Turnus
@@ -1632,7 +1704,7 @@
         <div class="calnav"><button type="button" data-cal="-1" aria-label="Forrige måned">‹</button>
           <b>${MONTHS_FULL[m-1]} ${y}</b><button type="button" data-cal="1" aria-label="Neste måned">›</button></div>
         <div class="calgrid">${cells}</div>
-        <div class="legend"><span><i style="background:var(--brand)"></i>Første dag</span><span><i style="background:var(--brand-soft)"></i>På tur</span><span><i style="outline:2px solid var(--accent);outline-offset:-2px"></i>I dag</span><span>✓ maskinrunde ført</span></div>
+        <div class="legend"><span><i style="background:var(--aksent)"></i>Første dag</span><span><i style="background:var(--aksent-svak)"></i>På tur</span><span><i style="outline:2px solid var(--aksent);outline-offset:-2px"></i>I dag</span><span>✓ maskinrunde ført</span></div>
         <ul class="tours">${tours.map(([a,b]) => `<li><span>${a <= today() && today() <= b ? 'Nåværende tur' : 'Tur'}</span><span>${fmtDate(a)} – ${fmtDate(b)}</span></li>`).join('')}</ul>`;
     });
   }
@@ -1863,10 +1935,10 @@
     entryJob = null;
   });
   $('entryDelBtn').onclick = async () => {
-    if (!editingEntry || !await ask('Slette denne innføringen?', 'Slett')) return;
-    const from = entryFrom ? entryFrom.entries : db.general;
-    (editingEntry.photos || []).forEach(id => photoDel(id).catch(()=>{}));
-    from.splice(from.indexOf(editingEntry), 1); save(); entryDlg.close(); render(); toast('Slettet');
+    if (!editingEntry || !await ask('Fjerne denne innføringen? Den kan hentes tilbake under Meny › Fjernet.', 'Fjern')) return;
+    const from = entryFrom ? entryFrom.entries : db.general, e = editingEntry;
+    from.splice(from.indexOf(e), 1);
+    const f = fjern('entry', e, entryFrom ? entryFrom.id : null); save(); entryDlg.close(); render(); toastAngre('Fjernet', f);
   };
 
   $('fab').onclick = () => state.tab === 'parts' ? openPartDlg(null) : (state.tab === 'journal' || state.tab === 'jobs') ? openEntryDlg(null, null, null) : state.machineId ? openEntryDlg(null) : openMachineDlg(null);
@@ -1963,7 +2035,7 @@
       if (!d || !Array.isArray(d.machines)) throw 0;
       const n = d.machines.reduce((s,m) => s + (m.entries?.length || 0), 0) + (d.general?.length || 0);
       if (!await ask(`Gjenopprette ${d.machines.length} maskiner og ${n} loggføringer? Det som ligger i appen nå blir erstattet.`, 'Gjenopprett')) return;
-      d.machines.forEach(fix); d.general = Array.isArray(d.general) ? d.general : [];
+      d.machines.forEach(fix); d.general = Array.isArray(d.general) ? d.general : []; d.fjernet = Array.isArray(d.fjernet) ? d.fjernet : [];
       const photos = d.photos || {}; delete d.photos;
       for (const [id, url] of Object.entries(photos)){ try { await photoPut(id, await (await fetch(url)).blob()); } catch(e){} }
       db = d; save(); menuDlg.close(); goHome(); toast('Gjenopprettet');
@@ -2175,6 +2247,61 @@
     });
   }
 
+  // ---------- Fjernet ----------
+  // Ingenting slettes for godt med ett trykk. Innføringer, jobber, deler og maskiner
+  // som fjernes legges i db.fjernet (med bildene), og kan hentes tilbake under
+  // Meny › Fjernet. Først «Slett for godt» der tar dem (og bildene) bort.
+  const FJERN_NAVN = { entry: 'Innføring', job: 'Jobb', part: 'Del', machine: 'Maskin' };
+  function fjern(kind, item, from){
+    const f = { id: uid(), kind, item, from, at: new Date().toISOString() };
+    db.fjernet = db.fjernet || []; db.fjernet.unshift(f); return f;
+  }
+  function toastAngre(msg, f){ toast(msg, 'Angre', () => hentTilbake(f.id)); }
+  function hentTilbake(id){
+    const i = (db.fjernet || []).findIndex(x => x.id === id); if (i < 0) return;
+    const f = db.fjernet[i];
+    if (f.kind === 'entry' || f.kind === 'job'){
+      const m = f.from ? db.machines.find(x => x.id === f.from) : null;
+      if (f.from && !m) return toast('Hent tilbake maskinen først');
+      if (f.kind === 'entry') (m ? m.entries : db.general).push(f.item); else m.jobs.push(f.item);
+    } else if (f.kind === 'part'){ db.parts = db.parts || []; db.parts.push(f.item); }
+    else if (f.kind === 'machine') db.machines.push(fix(f.item));
+    db.fjernet.splice(i, 1); save(); render(); if ($('fjernetDlg').open) renderFjernet();
+    toast('Hentet tilbake');
+  }
+  function fjernetBilder(f){
+    if (f.kind === 'entry') return f.item.photos || [];
+    if (f.kind === 'machine') return (f.item.entries || []).flatMap(e => e.photos || []);
+    return [];
+  }
+  async function slettForGodt(id){
+    const f = (db.fjernet || []).find(x => x.id === id); if (!f) return;
+    if (!await ask(`Slette «${fjernetTittel(f)}» for godt? Dette kan ikke angres.`, 'Slett for godt')) return;
+    fjernetBilder(f).forEach(p => photoDel(p).catch(()=>{}));
+    db.fjernet = db.fjernet.filter(x => x !== f); save(); renderFjernet();
+  }
+  function fjernetTittel(f){
+    const it = f.item;
+    if (f.kind === 'entry') return (it.desc || typeLabel(it.type)).split('\n')[0].slice(0, 60);
+    return it.name || FJERN_NAVN[f.kind];
+  }
+  function renderFjernet(){
+    const list = db.fjernet || [];
+    $('fjernetList').innerHTML = list.length ? list.map(f => {
+      const m = f.from ? db.machines.find(x => x.id === f.from) : null;
+      const om = f.kind === 'entry' ? `${fmtDate(f.item.date)}${m ? ' · ' + esc(m.name) : f.from ? '' : ' · Generelt'}` : f.kind === 'job' && m ? esc(m.name) : '';
+      return `<div class="card fj"><div><span class="tag">${FJERN_NAVN[f.kind]}</span> <b>${esc(fjernetTittel(f))}</b>
+        <div class="sub">${om ? om + ' · ' : ''}fjernet ${fmtDate(f.at.slice(0, 10))}</div></div>
+        <div class="fjk"><button type="button" class="btn pri" data-tilbake="${f.id}">Hent tilbake</button>
+        <button type="button" class="btn sec" data-forgodt="${f.id}">Slett for godt</button></div></div>`;
+    }).join('') : '<p class="sub" style="margin:16px 0">Ingenting er fjernet.</p>';
+  }
+  $('fjernetList').addEventListener('click', e => {
+    const t = e.target.closest('[data-tilbake]'); if (t) return hentTilbake(t.dataset.tilbake);
+    const g = e.target.closest('[data-forgodt]'); if (g) return slettForGodt(g.dataset.forgodt);
+  });
+  $('fjernetBtn').onclick = () => { $('menuDlg').close(); renderFjernet(); $('fjernetDlg').showModal(); };
+
   // ---------- Diverse ----------
   let tt; function toast(msg, action, fn){
     const t = $('toast'); t.innerHTML = esc(msg) + (action ? ` <u>${esc(action)}</u>` : '');
@@ -2182,16 +2309,19 @@
     t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show','act'), action ? 5000 : 2000);
   }
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); } catch(e){}
-  window.addEventListener('storage', e => { if (e.key === KEY){ db = load(); render(); } });
-
-  render();
-
-  // Installerbar app: virker uten nett, oppdaterer seg selv når en ny versjon legges ut
-  const APP_VERSION = (window.CHANGELOG && CHANGELOG[0] && CHANGELOG[0].v) || '49';
+  // ---------- Versjon og oppdatering ----------
+  // Installerbar app: virker uten nett, og henter ny versjon når den legges ut.
+  // Den nye versjonen tas i bruk først når du ikke står midt i noe (en åpen
+  // dialog eller et felt du skriver i), så ingenting du holder på med forsvinner.
+  const VERSJONER = window.VERSJONER || [];
+  const APP_VERSION = VERSJONER[0] ? VERSJONER[0].v : '?';
+  const opptatt = () => !!document.querySelector('dialog[open]') ||
+    !!(document.activeElement && document.activeElement.matches('input, textarea, select, [contenteditable]'));
   try {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
       const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded){ reloaded = true; location.reload(); } });
+      const lastInn = () => { if (reloaded) return; if (opptatt()) return setTimeout(lastInn, 5000); reloaded = true; location.reload(); };
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) lastInn(); });
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(r => {
           document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') r.update().catch(()=>{}); });
@@ -2203,26 +2333,30 @@
 
   // ---------- Versjonslogg ----------
   const SEEN = 'maskindagbok.seenversion';
-  function clDate(d){ try { return new Date(d + 'T12:00:00').toLocaleDateString('no-NO', {day:'numeric', month:'long', year:'numeric'}); } catch(e){ return d; } }
+  function clDate(d){ try { return new Date(d + 'T12:00:00').toLocaleDateString('nb-NO', {day:'numeric', month:'long', year:'numeric'}); } catch(e){ return d; } }
   function openChangelog(){
-    const list = window.CHANGELOG || [];
-    $('changelogList').innerHTML = list.map((c, i) => `<section class="cl-ver${i === 0 ? ' current' : ''}">
-      <h3>Versjon ${esc(c.v)}${i === 0 ? ' · denne' : ''} <span>${esc(clDate(c.date))}</span></h3>
-      <ul>${c.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>`).join('');
+    $('changelogList').innerHTML = VERSJONER.map((c, i) => `<section class="cl-ver${i === 0 ? ' current' : ''}">
+      <h3>Versjon ${esc(c.v)}${i === 0 ? ' · denne' : ''} <span>${esc(clDate(c.dato))}</span></h3>
+      <ul>${c.endringer.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>`).join('');
     try { localStorage.setItem(SEEN, APP_VERSION); } catch(e){}
     const m = $('menuDlg'); if (m && m.open) m.close();
     $('changelogDlg').showModal();
   }
   if (vEl) vEl.onclick = openChangelog;
   // Etter en oppdatering: vis kort hva som er nytt (ikke første gang appen tas i bruk)
-  try {
-    const seen = localStorage.getItem(SEEN);
-    const inUse = !!localStorage.getItem(KEY);
-    if (seen !== APP_VERSION){
-      localStorage.setItem(SEEN, APP_VERSION);
-      if (seen !== null || inUse) setTimeout(() => toast('Oppdatert til versjon ' + APP_VERSION, 'Se hva som er nytt', openChangelog), 600);
-    }
-  } catch(e){}
+  function visNyttEtterOppdatering(){
+    try {
+      const seen = localStorage.getItem(SEEN);
+      const inUse = db.general.length > 0 || db.machines.some(m => m.entries.length > 0);
+      if (seen !== APP_VERSION){
+        localStorage.setItem(SEEN, APP_VERSION);
+        if (seen !== null || inUse) setTimeout(() => toast('Oppdatert til versjon ' + APP_VERSION, 'Se hva som er nytt', openChangelog), 600);
+      }
+    } catch(e){}
+  }
+
+  render();
+  startLagring().then(() => { render(); visNyttEtterOppdatering(); });
 })();
 </script>
 </body>
