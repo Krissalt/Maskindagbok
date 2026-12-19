@@ -1,7 +1,7 @@
 // Frakoblet: appen (skallet) lagres første gang. Dagboka ligger i IndexedDB på telefonen.
 // Bump VERSION ved hver endring, til samme nummer som øverst i versjoner.js.
 // sw.js må aldri være tom – da virker ikke appen uten nett.
-const VERSION = "50";
+const VERSION = "51";
 const CACHE = "maskindagbok-v" + VERSION;
 const SKALL = ["./", "./index.html", "./versjoner.js", "./manifest.webmanifest",
                "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png",

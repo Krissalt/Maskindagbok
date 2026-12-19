@@ -1,6 +1,7 @@
 // Versjonslogg for Machinery (maskindagboka). Nyeste først – den øverste er versjonen appen viser.
 // Ved en ny versjon: legg til en oppføring øverst, og sett samme nummer i VERSION i sw.js.
 window.VERSJONER = [
+  { v: "51", dato: "2026-12-19", endringer: ["Fiks: Dagbok-fanen viser dagboka igjen etter at du har vært i en annen fane"] },
   { v: "50", dato: "2026-12-18", endringer: ["Dagboka lagres nå i IndexedDB med mye mer plass (flyttes over av seg selv første gang)", "🗑️ Fjernet (Meny): det du fjerner kan hentes tilbake, og «Angre» rett etter at du har fjernet noe", "Ny versjon tas i bruk først når du ikke står midt i en innføring", "Bildene lagres på en måte som også tåler Safari på iPhone", "Playbook-stilen: samme farger og navn som Playbook og Notemappe, eget ikon for Android"] },
   { v: "49", dato: "2026-12-15", endringer: ["«Hydrolikksystem» heter nå «HPU (hydraulikkpumper og -system)»"] },
   { v: "48", dato: "2026-12-15", endringer: ["Oljeprøvene 21.04.2026 fordelt riktig: hver pod godkjent, HPU (hydraulikksystemet) har feil olje – skal være 46, brukes 68"] },

@@ -1511,14 +1511,14 @@
     });
   }
   function openMachine(id){
-    state = { tab: 'machines', machineId: id, filter: 'alle', q: '' };
+    state = { tab: 'machines', machineId: id, filter: 'alle', q: '', openTrips: state.openTrips };
     try { history.pushState({m:id}, ''); } catch(e){}
     render(); window.scrollTo(0,0);
   }
   function goHome(){ state.machineId = null; state.q = ''; state.filter = 'alle'; render(); window.scrollTo(0,0); }
   function setTab(t){
     if (state.machineId && history.state && history.state.m){ state.machineId = null; try { history.replaceState(null, ''); } catch(e){} }
-    state = { tab: t, machineId: null, filter: 'alle', q: '' }; render(); window.scrollTo(0,0);
+    state = { tab: t, machineId: null, filter: 'alle', q: '', openTrips: state.openTrips }; render(); window.scrollTo(0,0);
   }
   $('tabJournal').onclick = () => setTab('journal');
   $('tabJobs').onclick = () => setTab('jobs');
