@@ -927,7 +927,7 @@
     backBtn.hidden = true; editMachineBtn.hidden = true;
     const q = state.q.trim().toLowerCase();
     let list = allEntries();
-    if (q) list = list.filter(({e,m}) => [e.desc, e.by, e.pos, typeLabel(e.type), m ? m.name : 'generelt'].join(' ').toLowerCase().includes(q));
+    if (q) list = list.filter(({e,m}) => [e.desc, e.by, e.pos, e.sted, typeLabel(e.type), m ? m.name : 'generelt'].join(' ').toLowerCase().includes(q));
     let html = '';
     if (!q) html = `<div class="quick">${QUICK.map((x,i) => `<button data-quick="${i}"><b>${x.icon}</b>${x.label}</button>`).join('')}
       <button id="photoBtn"><b>📷</b>Bilde</button>
@@ -1339,9 +1339,35 @@
         () => res(null), { enableHighAccuracy: true, timeout: 20000, maximumAge: 300000 });
     });
   }
+  // Stedsnavn fra Kartverket (ws.geonorge.no) for GPS-posisjonen. Trenger nett –
+  // uten nett hentes navnet senere, når appen er på nett igjen.
+  const STED_HOPP = ['Adressenavn', 'Bruk', 'Gard', 'Bygning', 'Annen bygning', 'Kirke', 'Skole', 'Bru', 'Veg', 'Gate'];
+  async function hentSted(g){
+    const u = `https://ws.geonorge.no/stedsnavn/v1/punkt?nord=${g.lat}&ost=${g.lon}&koordsys=4258&radius=5000&utkoordsys=4258&treffPerSide=100&side=1`;
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 10000);
+    try {
+      const r = await fetch(u, { signal: ctl.signal }); if (!r.ok) return null;
+      const navn = ((await r.json()).navn || []).filter(n => !STED_HOPP.includes(n.navneobjekttype) && n.stedsnavn && n.stedsnavn[0])
+        .sort((a, b) => a.meterFraPunkt - b.meterFraPunkt);
+      if (!navn.length) return '';
+      const n = navn[0], d = n.meterFraPunkt, nm = n.stedsnavn[0].skrivemåte;
+      return d < 500 ? nm : `ved ${nm} (${(d / 1000).toFixed(1).replace('.', ',')} km)`;
+    } catch(e){ return null; } finally { clearTimeout(t); }
+  }
+  let stedPågår = false;
+  async function fyllSteder(){
+    if (stedPågår || navigator.onLine === false) return; stedPågår = true;
+    try {
+      const mangler = db.general.filter(e => e.type === 'maskinrunde' && e.gps && e.sted === undefined).slice(-10);
+      let endret = false;
+      for (const e of mangler){ const s = await hentSted(e.gps); if (s === null) break; e.sted = s; endret = true; }
+      if (endret){ save(); render(); }
+    } finally { stedPågår = false; }
+  }
+  window.addEventListener('online', () => fyllSteder());
   function posLine(e){
     if (!e.pos) return '';
-    return `<div class="sub" style="margin-top:2px">📍 ${esc(e.pos)}${e.gps ? ` <a class="maplink" href="https://www.google.com/maps?q=${e.gps.lat},${e.gps.lon}" target="_blank" rel="noopener">kart</a>` : ''}</div>`;
+    return `<div class="sub" style="margin-top:2px">📍 ${e.sted ? `<b>${esc(e.sted)}</b> · ` : ''}${esc(e.pos)}${e.gps ? ` <a class="maplink" href="https://www.google.com/maps?q=${e.gps.lat},${e.gps.lon}" target="_blank" rel="noopener">kart</a>` : ''}</div>`;
   }
   function bunkerLine(e){
     if (e.bunker != null) return `<div class="sub" style="margin-top:2px">⛽ Bunkers: ${fmtL(e.bunker)} L</div>`;
@@ -1505,7 +1531,7 @@
     const en = { id: uid(), created: Date.now(), date, time: '07:00', type: 'maskinrunde',
       desc: 'Maskinrunde' + (k ? ` – dag ${k} av ${db.turnus.on}` : ''), by: '', cost: null, hours: null, estimates };
     db.general.push(en); save(); render(); window.scrollTo(0,0);
-    if (date === today()) getGps().then(g => { if (g && db.general.includes(en) && !en.pos){ en.gps = g; en.pos = fmtPos(g); save(); render(); } });
+    if (date === today()) getGps().then(g => { if (g && db.general.includes(en) && !en.pos){ en.gps = g; en.pos = fmtPos(g); save(); render(); fyllSteder(); } });
     toast(`🌅 ${dayLabel(date)}${k ? ` – dag ${k} av ${db.turnus.on}` : ''} · maskinrunde kl. 07:00`, 'Angre', () => {
       db.general = db.general.filter(x => x !== en); save(); render(); toast('Angret');
     });
@@ -1909,11 +1935,13 @@
       bunker: f.type.value === 'maskinrunde' ? num(f.bunker.value) : undefined,
       pos: f.type.value === 'maskinrunde' && f.pos.value.trim() ? f.pos.value.trim() : undefined,
       gps: f.type.value === 'maskinrunde' && f.pos.value.trim() && editGps && f.pos.value.trim() === fmtPos(editGps) ? editGps : undefined,
+      sted: undefined,
       received: ['drivstoff','overforing'].includes(f.type.value) ? num(f.received.value) : undefined,
       photos: editPhotos.length ? [...editPhotos] : undefined,
       parts: entryPartsDraft.length ? entryPartsDraft.map(p => ({ ...p })) : undefined
     };
     if (!data.date) data.date = today();
+    if (data.gps && editingEntry && editingEntry.gps && editingEntry.gps.lat === data.gps.lat && editingEntry.gps.lon === data.gps.lon) data.sted = editingEntry.sted;
     // Jobb ført uten timeteller: vis anslag som følger avlesningene
     if (m && editingEntry && editingEntry.jobId){ if (data.hours == null){ const keep = editingEntry.hours; editingEntry.hours = null; const es = estHours(m, data.date); editingEntry.hours = keep; data.hoursEst = es ? es.hours : undefined; data.hoursMissing = !es; } else { data.hoursEst = undefined; data.hoursMissing = false; } }
     const removed = (editingEntry && editingEntry.photos || []).filter(id => !editPhotos.includes(id));
@@ -1931,7 +1959,7 @@
     } else target.push({ id: uid(), created: Date.now(), jobId: entryJob ? entryJob.id : undefined, ...data });
     if (entryJob) entryJob.lastHours = data.hours ?? cur ?? entryJob.lastHours;
     if (editingEntry && data.hours != null) delete editingEntry.hoursMissing;
-    save(); entryDlg.close(); render(); toast(entryJob ? `«${entryJob.name}» registrert som utført` : 'Lagret');
+    save(); entryDlg.close(); render(); toast(entryJob ? `«${entryJob.name}» registrert som utført` : 'Lagret'); if (data.gps) fyllSteder();
     entryJob = null;
   });
   $('entryDelBtn').onclick = async () => {
@@ -2106,7 +2134,7 @@
           <tr><td>${y}</td><td>${MON_SHORT[mo-1]}</td><td>${da}</td><td>${dayName(d)}</td>${k ? `<td>Dag ${k} av ${db.turnus.on}</td>` : ''}</tr></table>
         <h2>Anmerkninger</h2>
         <table class="anm"><tbody>${ents.length ? ents.map(({e,m}) => {
-          const extra = [estLine(e).replace(/<[^>]+>/g,''), e.type === 'maskinrunde' ? bunkerLine(e).replace(/<[^>]+>/g,'').replace(/ – trykk for å føre/g,'').replace(/\(anslått\)/,'(anslått)') : '', e.pos ? '📍 ' + esc(e.pos) : ''].filter(Boolean).join('<br>');
+          const extra = [estLine(e).replace(/<[^>]+>/g,''), e.type === 'maskinrunde' ? bunkerLine(e).replace(/<[^>]+>/g,'').replace(/ – trykk for å føre/g,'').replace(/\(anslått\)/,'(anslått)') : '', e.pos ? '📍 ' + (e.sted ? esc(e.sted) + ' · ' : '') + esc(e.pos) : ''].filter(Boolean).join('<br>');
           return `<tr><td>${esc((e.time || '').replace(':',''))}</td><td class="pdesc">${m ? '<b>' + esc(m.name) + ':</b> ' : ''}${e.desc ? esc(e.desc) : typeLabel(e.type).replace(/^\S+\s/,'')}${e.received ? ` – ${e.type === 'overforing' ? 'overført' : 'mottatt'} ${fmtL(e.received)} L` : ''}${e.hours != null ? ` (${fmtH(e.hours)} t)` : ''}${e.by ? ` – ${esc(e.by)}` : ''}${extra ? `<br><small class="est">${extra}</small>` : ''}</td></tr>`;
         }).join('') : '<tr><td></td><td class="est">Ingen føringer</td></tr>'}</tbody></table>
         <h2>Sammendrag av antall driftstimer siden siste overhaling</h2>
@@ -2209,7 +2237,7 @@
         if (e.date !== day){ day = e.date; const k = turnusDay(day);
           h += `<tr class="pday"><td colspan="6">${dayName(day)} ${fmtDate(day)}${k ? ` · dag ${k} av ${db.turnus.on}` : ''}</td></tr>`; }
         h += `<tr><td>${esc(e.time || '')}</td><td>${m ? esc(m.name) : 'Generelt'}</td><td>${typeLabel(e.type).replace(/^\S+\s/,'')}</td>
-          <td class="pdesc">${e.desc ? esc(e.desc) : '<i>Ikke utfylt</i>'}${estLine(e).replace(/<[^>]+>/g,'') ? '<br><small>' + estLine(e).replace(/<[^>]+>/g,'') + '</small>' : ''}${e.type === 'maskinrunde' ? '<br><small>' + bunkerLine(e).replace(/<[^>]+>/g,'').replace(/ – trykk for å føre/g,'') + (e.pos ? ' · 📍 ' + esc(e.pos) : '') + '</small>' : ''}${e.cost ? ` (${fmtKr(e.cost)})` : ''}</td>
+          <td class="pdesc">${e.desc ? esc(e.desc) : '<i>Ikke utfylt</i>'}${estLine(e).replace(/<[^>]+>/g,'') ? '<br><small>' + estLine(e).replace(/<[^>]+>/g,'') + '</small>' : ''}${e.type === 'maskinrunde' ? '<br><small>' + bunkerLine(e).replace(/<[^>]+>/g,'').replace(/ – trykk for å føre/g,'') + (e.pos ? ' · 📍 ' + (e.sted ? esc(e.sted) + ' · ' : '') + esc(e.pos) : '') + '</small>' : ''}${e.cost ? ` (${fmtKr(e.cost)})` : ''}</td>
           <td class="num">${e.hours != null ? fmtH(e.hours) : ''}</td><td>${esc(e.by || '')}</td></tr>`;
       }
       h += '</tbody></table>';
@@ -2356,7 +2384,7 @@
   }
 
   render();
-  startLagring().then(() => { render(); visNyttEtterOppdatering(); });
+  startLagring().then(() => { render(); visNyttEtterOppdatering(); fyllSteder(); });
 })();
 </script>
 </body>
